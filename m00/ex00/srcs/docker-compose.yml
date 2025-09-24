@@ -1,0 +1,33 @@
+services:
+  postgres:
+    container_name: postgres_db
+    image: postgres:alpine
+    volumes:
+      - database:/var/lib/postgresql/data
+    ports:
+      - "5432:5432/tcp"
+    restart: always
+    environment:
+      POSTGRES_USER: xmatute-
+      POSTGRES_DB: piscineds
+      POSTGRES_PASSWORD: "mysecretpassword"
+    # env_file:
+    #   - .env
+
+  adminer:
+    container_name: adminer
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  database:
+    name: piscineds_db
+    driver: local
+    driver_opts:
+      type: volume
+      device: ${PWD}/srcs/database
+      o: bind
